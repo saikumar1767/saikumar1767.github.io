@@ -3,7 +3,7 @@ import { FiArrowUpRight, FiGithub } from "react-icons/fi";
 import { archive, profile } from "../data/portfolioData";
 import IncidentDemo, { sentinelRepo } from "./IncidentDemo";
 import InfrastructureDemo from "./InfrastructureDemo";
-import { SearchDemo, SentimentDemo } from "./ProductDemos";
+import SearchDemo from "./SearchDemo";
 import "../css/projects.css";
 
 const azureSource = profile.github + "/Azure-DevOps/tree/main/Azure%20Workspaces%20GitHub%20Modules";
@@ -140,15 +140,6 @@ function MoreProjects() {
             so the underlying claims still need independent verification.
           </p>
         </details>
-        <article className="sentiment-project" data-project="Market Sentiment Risk Overlay">
-          <h3>Market Sentiment Risk Overlay</h3>
-          <p>
-            I compared VADER headline scores with simulated factor exposures.
-            Move momentum below +0.50 to see why a ticker leaves the watchlist.
-          </p>
-          <SentimentDemo />
-          <SourceLink name="Market sentiment source" url={profile.github + "/Market-Sentiment-Risk-Overlay-Agent"} />
-        </article>
       </div>
     </details>
   );

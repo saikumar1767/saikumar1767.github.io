@@ -52,12 +52,7 @@
   padding: 1.25rem; border-radius: .65rem; background: var(--pale);
 }
 .sample-label { font-size: .76rem; color: var(--sub); }
-.sample p { margin: 0 0 1rem; font-weight: 600; color: var(--ink); }
-.score, .results li { display: flex; gap: .8rem; align-items: center; }
-.score { justify-content: space-between; margin-bottom: .2rem; }
-.score strong { font-variant-numeric: tabular-nums; }
-.sample input { width: 100%; margin: 0; height: 36px; accent-color: var(--blue); cursor: pointer; }
-.flag { color: #154890; font-weight: 620; font-size: .95rem; margin-top: auto; }
+.results li { display: flex; gap: .8rem; align-items: center; }
 .city { display: flex; gap: .5rem; align-items: center; color: var(--blue); }
 .city select {
   width: 100%; min-width: 0; color: var(--ink); background: white;
@@ -78,7 +73,7 @@
   .step-list { justify-content: space-between; gap: .4rem; }
   .step-list button { font-size: .855rem; padding-inline: 0; }
   .log li { flex-direction: column; gap: 0; }
-  .score, .results li { font-size: .94rem; }
+  .results li { font-size: .94rem; }
 }
 
 .workspaces { display: flex; align-self: start; gap: .35rem; padding-bottom: .45rem; }
@@ -95,5 +90,3 @@
 .infrastructure-demo dl > div + div { border-top: 1px solid var(--line); }
 .infrastructure-demo dt { font-size: .96rem; color: var(--body); }
 .infrastructure-demo dd { margin: 0; font: .9rem ui-monospace, monospace; color: var(--blue); }
-.sentiment-project { max-width: 38rem; margin-top: 1.2rem; }
-.sentiment-project .sample { background: #fff; border: 1px solid var(--line); }

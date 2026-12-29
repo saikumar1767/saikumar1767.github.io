@@ -7,8 +7,7 @@ const PROJECTS = new Map([
   ['Event Search', 'project_search'],
   ['NHL Leaderboard Stats', 'project_nhl'],
   ['Slot Booking Application', 'project_booking'],
-  ['SentinelOps', 'project_sentinelops'],
-  ['Market Sentiment Risk Overlay', 'project_sentiment']
+  ['SentinelOps', 'project_sentinelops']
 ]);
 const CAMPAIGNS = new Map([
   ['linkedin', 'social'], ['github', 'referral'], ['resume', 'pdf'],

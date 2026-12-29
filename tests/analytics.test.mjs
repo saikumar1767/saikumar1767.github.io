@@ -82,7 +82,6 @@ test('same GitHub destination still distinguishes two different cards and middle
   assert.deepEqual(h.names(),['page_view','project_news','project_search']);
   assert.equal(linkEvent(anchor('https://github.com','Renewable Energy Analytics')),'project_energy');
   assert.equal(linkEvent(anchor('#','SentinelOps')),'project_sentinelops');
-  assert.equal(linkEvent(anchor('#','Market Sentiment Risk Overlay')),'project_sentiment');
   assert.equal(linkEvent(anchor('#','NHL Leaderboard Stats')),'project_nhl');
   assert.equal(linkEvent(anchor('#','Slot Booking Application')),'project_booking');
 });

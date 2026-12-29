@@ -12,7 +12,7 @@ npm run dev
 ```
 
 - Edit career history, education, project links and contact details in `src/data/portfolioData.js`.
-- The project demos use local sample data. The SentinelOps walkthrough follows the public database timeout example. The sentiment demo uses one synthetic headline and adjustable simulated momentum.
+- The project demos use local sample data. The SentinelOps walkthrough follows the public database timeout example.
 - The form loads EmailJS only on submission. Direct email and LinkedIn links remain available without JavaScript.
 
 ## Test and preview

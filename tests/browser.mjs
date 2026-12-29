@@ -111,9 +111,10 @@ test("Work samples explain the evidence and react to input without a backend", a
   await page.getByRole("button", { name: "3. Decision" }).click();
   assert.match(await page.locator(".readout").innerText(), /approve/);
   await page.locator(".archive > summary").click();
-  assert.match(await page.locator(".flag").innerText(), /Watchlist/);
-  await page.locator("#momentum").fill("0.50");
-  assert.match(await page.locator(".flag").innerText(), /Normal/);
+  assert.deepEqual(await page.locator(".archive [data-project]").evaluateAll(nodes =>
+    nodes.map(node => node.dataset.project)), [
+    "Renewable Energy Analytics", "NHL Leaderboard Stats", "Slot Booking Application", "Fake News Detection System",
+  ]);
   await page.locator(".city select").selectOption("Los Angeles");
   assert.match(await page.locator(".results").innerText(), /Sunset Sessions/);
   await page.locator(".archive details summary").click();
