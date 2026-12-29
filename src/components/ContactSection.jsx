@@ -42,8 +42,9 @@ export default function ContactSection() {
         <div>
           <h2 id="contact-title">Contact</h2>
           <p>
-            I’m open to conversations about backend engineering, real-time data
-            platforms and applied AI. Email or LinkedIn is the best way to reach me.
+            I’m interested in full-stack and platform engineering roles where I can
+            guide technical decisions, mentor engineers and keep building software.
+            Tell me what your team is working on.
           </p>
           <div className="contact-links">
             <a href={`mailto:${profile.email}`} className="contact-links__item">

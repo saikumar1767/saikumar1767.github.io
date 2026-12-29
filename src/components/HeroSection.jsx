@@ -9,14 +9,15 @@ export default function HeroSection() {
       <div className="container intro">
         <div>
           <div className="byline">
-            Software engineer
+            Full-stack software engineer
             <span><FiMapPin aria-hidden="true" />{profile.location}</span>
           </div>
-          <h1 id="headline">I build real-time<br /><em>equity risk</em> systems.</h1>
+          <h1 id="headline">I build products and{" "}<br /><em>cloud infrastructure.</em></h1>
           <p className="summary">
-            At <strong>ExodusPoint Capital Management</strong>, I build the pipelines
-            and APIs that help risk managers track portfolio exposures and
-            understand what drives returns as markets move.
+            My work helps recruiters send offers, analysts explore data and
+            engineers diagnose outages. I lead design reviews, mentor engineers
+            and write production code across React interfaces, backend APIs and
+            CI/CD pipelines.
           </p>
           <div className="actions">
             <a className="button primary" href={profile.resumeHref} target="_blank" rel="noreferrer">

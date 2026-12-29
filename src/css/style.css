@@ -92,7 +92,7 @@ nav a[aria-current] { text-decoration: underline; text-underline-offset: .58rem;
 .byline span::before { content: ""; height: 1em; border-left: 1px solid #b6c3d4; margin-right: .6rem; }
 h1 {
   margin: 1.25rem 0;
-  font-size: clamp(2.7rem, 4.86vw, 4.15rem);
+  font-size: clamp(2.5rem, 4.35vw, 3.8rem);
   line-height: 1.05;
   font-weight: 710;
   letter-spacing: -.045em;
@@ -174,7 +174,7 @@ footer a { color: var(--blue); flex-shrink: 0; }
 @media (max-width: 58rem) {
   .intro, .schools, .job { grid-template-columns: 1fr; }
   .intro { gap: 2rem; }
-  h1 { font-size: clamp(2.25rem, 9.6vw, 3.8rem); }
+  h1 { font-size: clamp(2.25rem, 8.6vw, 3.8rem); }
   .summary { max-width: 62ch; }
   .impact { max-width: 40rem; }
   .waves { max-width: 230px; }
@@ -193,7 +193,7 @@ footer a { color: var(--blue); flex-shrink: 0; }
   .intro { padding-block: 2.8rem; }
   .byline { gap: .25rem .5rem; font-size: .835rem; }
   .byline span::before { margin-right: .18rem; }
-  h1 { font-size: 9.55vw; margin-block: 1rem; }
+  h1 { font-size: 8.75vw; margin-block: 1rem; }
   .summary { font-size: 1.045rem; }
   .actions { gap: .5rem; margin-top: 1.4rem; }
   .button { padding: .77rem .91rem; font-size: .95rem; gap: .38rem; }
@@ -202,9 +202,12 @@ footer a { color: var(--blue); flex-shrink: 0; }
   h2 { margin-bottom: 1.7rem; }
   footer { font-size: .875rem; }
 }
-@media (max-width: 24rem) {
-  .brand img, .navbar > .resume-link svg, .byline span::before { display: none; }
+@media (max-width: 31rem), (min-width: 58.01rem) and (max-width: 61rem) {
   .byline { flex-direction: column; align-items: flex-start; }
+  .byline span::before { display: none; }
+}
+@media (max-width: 24rem) {
+  .brand img, .navbar > .resume-link svg { display: none; }
   .button { padding-inline: .68rem; font-size: .9rem; }
   .impact { padding-inline: 1rem; }
   .impact a { grid-template-columns: 4.2rem 1fr auto; gap: .62rem; }

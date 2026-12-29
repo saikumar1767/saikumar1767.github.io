@@ -8,9 +8,9 @@ export const profile = {
 };
 
 export const outcomes = [
-  { value: "50%", label: "less processing time for risk calculations", role: "exoduspoint" },
-  { value: "40%", label: "less manual alert triage", role: "exoduspoint" },
   { value: "4", label: "engineers mentored", role: "turbohire" },
+  { value: "65%", label: "lower average API latency", role: "opentext" },
+  { value: "40%", label: "less manual alert triage", role: "exoduspoint" },
 ];
 
 export const experience = [
@@ -21,11 +21,11 @@ export const experience = [
     duration: "Aug 2024 – Present",
     location: "New York, NY",
     description:
-      "I work with quantitative researchers and risk managers to turn factor models into production services. I build streaming pipelines, low-latency APIs and checks that keep intraday and end-of-day risk calculations consistent.",
+      "I build the tools risk managers use to see how portfolio exposures change throughout the day. I work with quantitative researchers to turn financial models into streaming data pipelines, low-latency APIs and interactive reports.",
     highlights: [
-      "Tuned SQL queries and stored procedures over millions of rows, cutting processing time for key risk calculations by 50%.",
-      "Automated risk alert routing, reducing manual triage by 40%.",
-      "Shortened reporting turnaround by 35% with Python workflows that validate the data before reports go out.",
+      "Tuned SQL queries and stored procedures across millions of rows, cutting processing time for key risk calculations by 50%.",
+      "Automated alert routing so the right team could investigate each issue, reducing manual triage by 40%.",
+      "Shortened reporting turnaround by 35% with Python workflows that validate data before reports go out.",
     ],
   },
   {
@@ -35,7 +35,7 @@ export const experience = [
     duration: "May 2023 – Aug 2023",
     location: "New York, NY",
     description:
-      "I built features for a financial ledger platform and used Splunk to help engineers trace transaction failures across services.",
+      "I built React features for a ledger application and used Splunk to trace failed transactions across backend services. I also supported application deployments with Kubernetes and AWS.",
   },
   {
     id: "turbohire",
@@ -44,9 +44,10 @@ export const experience = [
     duration: "Apr 2021 – Jun 2022",
     location: "Hyderabad, India",
     description:
-      "I mentored four engineers through design reviews, implementation and production releases. I broke down features into tasks, reviewed code and coordinated handoffs across web, mobile and backend teams.",
+      "I led the development of candidate profiles and offer letters across web, mobile and backend services. I worked with product managers to map out the recruiter’s workflow and split each feature into smaller releases.",
     highlights: [
-      "Owned delivery of candidate profiles and the offer letter workflow, from the backend services to the recruiter interface.",
+      "Built recruiter interfaces in React and TypeScript, mobile features in React Native and the APIs they shared.",
+      "Mentored four engineers through design and code reviews, coordinated releases and ran automated checks in Azure DevOps pipelines.",
     ],
   },
   {
@@ -56,7 +57,7 @@ export const experience = [
     duration: "Oct 2019 – Apr 2021",
     location: "Hyderabad, India",
     description:
-      "I built Java and Scala services for enterprise reporting. Tuning Spark jobs and database queries reduced average API response time by 65% for analytics workloads.",
+      "I built Java and Scala services for enterprise reporting. Tuning the Spark jobs and SQL queries behind the reporting APIs reduced average response time by 65%.",
   },
 ];
 
