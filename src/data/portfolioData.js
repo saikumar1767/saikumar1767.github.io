@@ -23,8 +23,8 @@ export const experience = [
     description:
       "I work with quantitative researchers and risk managers to turn factor models into production services. I build streaming pipelines, low-latency APIs and checks that keep intraday and end-of-day risk calculations consistent.",
     highlights: [
-      "Cut processing time for key risk calculations by 50% by tuning SQL queries and stored procedures over millions of rows.",
-      "Reduced manual triage by 40% by automating how risk alerts reach the right team.",
+      "Tuned SQL queries and stored procedures over millions of rows, cutting processing time for key risk calculations by 50%.",
+      "Automated risk alert routing, reducing manual triage by 40%.",
       "Shortened reporting turnaround by 35% with Python workflows that validate the data before reports go out.",
     ],
   },
@@ -75,9 +75,7 @@ export const education = [
   },
 ];
 
-export const projects = [
-  { title: "SentinelOps", repo: "Sentinel-Ops" },
-  { title: "Market Sentiment Risk Overlay", repo: "Market-Sentiment-Risk-Overlay-Agent" },
+export const archive = [
   { title: "Renewable Energy Analytics", repo: "RenewableEnergyAnalytics" },
   { title: "NHL Leaderboard Stats", repo: "NHL-Leaderboard-Stats" },
   { title: "Slot Booking Application", repo: "Slot-Booking" },
