@@ -21,11 +21,11 @@ export const experience = [
     duration: "Aug 2024 – Present",
     location: "New York, NY",
     description:
-      "I build distributed systems that help risk managers track portfolio exposures throughout the day. I work with quantitative researchers to turn financial models into Java services, streaming data pipelines and low-latency APIs.",
+      "I work with risk managers and quantitative researchers to understand how they investigate changes in a portfolio. I build the distributed systems behind those investigations, from streaming data pipelines to low-latency Java APIs.",
     highlights: [
-      "Tuned SQL queries and stored procedures across millions of rows, cutting processing time for key risk calculations by 50%.",
-      "Automated alert routing so the right team could investigate each issue, reducing manual triage by 40%.",
-      "Shortened reporting turnaround by 35% with Python workflows that validate data before reports go out.",
+      "Routed alerts automatically to the teams responsible for investigating them, cutting manual triage by 40%.",
+      "Built Python checks that catch data issues before reports go out, cutting reporting turnaround time by 35%.",
+      "Halved the time it takes to run key calculations by tuning SQL queries and stored procedures that process millions of rows.",
     ],
   },
   {
@@ -44,10 +44,10 @@ export const experience = [
     duration: "Apr 2021 – Jun 2022",
     location: "Hyderabad, India",
     description:
-      "I led the development of candidate profiles and offer letters across web, mobile and backend services. I worked with product managers to map out the recruiter’s workflow and split each feature into smaller releases.",
+      "I led development of candidate profiles and offer letters. I mapped the hiring process with product managers, planned releases and mentored four engineers through design and code reviews.",
     highlights: [
-      "Built recruiter interfaces in React and TypeScript, mobile features in React Native and the APIs they shared.",
-      "Mentored four engineers through design and code reviews, coordinated releases and ran automated checks in Azure DevOps pipelines.",
+      "Built the React and TypeScript web interface, React Native mobile features and shared APIs so recruiters could use the same candidate data on either device.",
+      "Coordinated web, mobile and backend releases and ran automated checks in Azure DevOps CI/CD pipelines.",
     ],
   },
   {
