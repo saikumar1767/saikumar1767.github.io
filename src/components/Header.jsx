@@ -4,6 +4,7 @@ import { profile } from "../data/portfolioData";
 
 const sections = [
   ["top", "Home"],
+  ["sentinelops", "AI work"],
   ["experience", "Experience"],
   ["projects", "Projects"],
   ["education", "Education"],

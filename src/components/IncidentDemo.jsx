@@ -31,7 +31,7 @@ export default function IncidentDemo() {
         )}
         {step === 1 && (
           <>
-            <h4>Start with the connection pool</h4>
+            <h3>Start with the connection pool</h3>
             <p>The last log line points to pool exhaustion. The timeout alone doesn’t prove the database is down.</p>
             <p>The <a href={sentinelRepo + "/blob/main/data/knowledge/runbooks/database-timeout-runbook.md"}
               target="_blank" rel="noreferrer">timeout runbook</a> calls for checking reachability, long transactions and lock waits.</p>
@@ -39,7 +39,7 @@ export default function IncidentDemo() {
         )}
         {step === 2 && (
           <>
-            <h4>Pause before changing the service</h4>
+            <h3>Pause before changing the service</h3>
             <p>Rule out a blind restart. It could interrupt healthy requests without freeing the blocked connections.</p>
             <p>Check database health first. If the pool is still saturated, an engineer can approve a temporary reduction in concurrency.</p>
           </>

@@ -5,7 +5,7 @@ import ExperienceSection from "./ExperienceSection";
 import Footer from "./Footer";
 import Header from "./Header";
 import HeroSection from "./HeroSection";
-import ProjectsSection from "./ProjectsSection";
+import ProjectsSection, { AICaseStudy } from "./ProjectsSection";
 
 export default function Layout() {
   return (
@@ -14,6 +14,7 @@ export default function Layout() {
       <Header />
       <main id="main" tabIndex={-1}>
         <HeroSection />
+        <AICaseStudy />
         <ExperienceSection />
         <ProjectsSection />
         <EducationSection />

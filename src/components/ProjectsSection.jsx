@@ -56,25 +56,46 @@ function InfrastructureProject() {
   );
 }
 
-function IncidentProject() {
+export function AICaseStudy() {
   return (
-    <article id="sentinelops" tabIndex={-1} className="project featured" data-project="SentinelOps">
+    <section id="sentinelops" tabIndex={-1} aria-labelledby="sentinelops-title"
+      className="container section featured" data-project="SentinelOps">
       <div>
-        <div className="category">DevSecOps · Applied AI</div>
-        <h3>SentinelOps</h3>
+        <div className="category">AI case study · Independent project</div>
+        <h2 id="sentinelops-title">SentinelOps</h2>
         <p>
-          I built an AI tool for investigating outages. It connects a proposed
-          diagnosis to logs, runbooks and previous incidents. Engineers can
-          review a proposed fix, and an audit trail records approval decisions.
+          A checkout request times out. Is the database down, or has the
+          service run out of connections? I built SentinelOps to help on-call
+          engineers answer that question before restarting a service.
         </p>
         <p>
-          I use GitHub Actions to test access controls and approval rules,
-          build a Docker image that runs as a non-root user and verify that
-          the service starts successfully.
+          The assistant uses retrieval-augmented generation (RAG) to match
+          logs with runbooks and past incidents. Engineers can inspect the
+          evidence and approve or reject a proposed fix.
+        </p>
+        <p>
+          I use <strong>10 test cases</strong> to check which documents the
+          system retrieves and <strong>18 incidents</strong> to test the
+          diagnoses. That helps me distinguish a missing runbook from a
+          model misreading the right one.
         </p>
         <SourceLink name="SentinelOps source" url={sentinelRepo} />
         <details className="expand">
-          <summary>Review the security checks</summary>
+          <summary>Inside the AI workflow</summary>
+          <p>
+            I built a Python API with FastAPI and used LangGraph to coordinate
+            the investigation. Chroma retrieves relevant documents. Ollama
+            runs the model locally. The workflow can pause for human approval
+            before sensitive actions and records the decision.
+          </p>
+        </details>
+        <details className="expand">
+          <summary>DevSecOps and security checks</summary>
+          <p>
+            My GitHub Actions pipeline tests
+            access controls, builds a Docker image that runs as a non-root
+            user and verifies that the service starts.
+          </p>
           <p>
             With authentication enabled, the{" "}
             <a href={sentinelCode + "tests/test_runtime_surface.py"} target="_blank" rel="noreferrer">access tests</a>{" "}
@@ -87,8 +108,7 @@ function IncidentProject() {
         <details className="expand">
           <summary>Reproduce the evaluation</summary>
           <p>
-            I test diagnosis and document retrieval separately with 18 diagnostic cases
-            and 10 retrieval cases. Follow the{" "}
+            Follow the{" "}
             <a href={sentinelRepo + "#development"} target="_blank" rel="noreferrer">development setup</a>,
             then run these commands from the repository root. Compare the{" "}
             <a href={sentinelCode + "data/eval_cases/database-timeout-001.json"}
@@ -100,7 +120,7 @@ function IncidentProject() {
         </details>
       </div>
       <IncidentDemo />
-    </article>
+    </section>
   );
 }
 
@@ -138,12 +158,11 @@ export default function ProjectsSection() {
   return (
     <section id="projects" className="tint" aria-labelledby="projects-title" tabIndex={-1}>
       <div className="section container">
-        <h2 id="projects-title">Independent projects</h2>
+        <h2 id="projects-title">Full-stack and infrastructure projects</h2>
         <div className="pair">
           <ProductProject />
           <InfrastructureProject />
         </div>
-        <IncidentProject />
         <MoreProjects />
       </div>
     </section>

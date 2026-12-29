@@ -5,16 +5,16 @@
   border: 1px solid var(--line);
   border-radius: 1rem;
 }
-.featured { align-items: center; gap: 2.1rem; margin-top: 1.4rem; }
+.featured { align-items: start; gap: 2.1rem; border-bottom: 1px solid var(--line); }
 .pair .project { display: flex; flex-direction: column; align-items: start; }
 .pair .project > .text-link { margin-top: 0; }
 .category, .sample-label {
   color: var(--blue); font-size: .8rem; font-weight: 700;
   text-transform: uppercase; letter-spacing: .095em; margin-bottom: .75rem;
 }
-.featured h3 { font-size: 2rem; }
-.project p, .expand p { margin-top: .8rem; text-wrap: pretty; }
-.project .text-link { margin-top: .75rem; margin-right: 0; }
+.featured h2 { margin-bottom: 1.2rem; }
+.project p, .featured p, .expand p { margin-top: .8rem; text-wrap: pretty; }
+.project .text-link, .featured .text-link { margin-top: .75rem; margin-right: 0; }
 .expand { width: 100%; }
 .expand summary { padding: .65rem 0; color: var(--blue); font-weight: 640; }
 .expand summary:hover { text-decoration: underline; }
@@ -40,7 +40,7 @@
 }
 .step-list button:hover, .step-list button[aria-pressed="true"] { color: white; border-color: #87baff; }
 .console :focus-visible { outline-color: #9ac7ff; }
-.readout h4 { margin: 0; font-size: 1.1rem; }
+.readout h3 { margin: 0; font-size: 1.1rem; }
 .readout { min-height: 12rem; }
 .readout p { color: #d7e1f0; font-size: .97rem; }
 .log, .results { list-style: none; margin: 0; padding: 0; }

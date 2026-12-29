@@ -56,7 +56,7 @@ for (const [width, height] of [[320, 720], [390, 844], [1024, 768], [1280, 720],
       await page.keyboard.press("Escape");
       assert.ok(await menu.evaluate(el => document.activeElement === el && !el.parentElement.open));
     }
-    for (const id of ["experience", "projects", "education", "contact", "top"]) {
+    for (const id of ["sentinelops", "experience", "projects", "education", "contact", "top"]) {
       if (await menu.isVisible()) await menu.click();
       await page.locator(`nav:visible a[href="#${id}"]`).click();
       await page.waitForSelector(`nav a[href="#${id}"][aria-current="location"]`, { state: "attached" });
@@ -99,6 +99,13 @@ test("The build contains working navigation and direct contact without JavaScrip
 
 test("Work samples explain the evidence and react to input without a backend", async t => {
   const page = await open(t, 390, 844);
+  await page.locator(".actions .primary").click();
+  assert.equal(new URL(page.url()).hash, "#sentinelops");
+  assert.equal(await page.locator("main > section").nth(1).getAttribute("id"), "sentinelops");
+  await page.getByText("Inside the AI workflow").click();
+  assert.match(await page.locator("#sentinelops").innerText(), /LangGraph/);
+  await page.getByText("Reproduce the evaluation").click();
+  assert.match(await page.locator("#sentinelops pre").innerText(), /run_eval_summary/);
   await page.getByRole("button", { name: "2. Evidence" }).click();
   assert.match(await page.locator(".readout").innerText(), /connection pool/);
   await page.getByRole("button", { name: "3. Decision" }).click();
@@ -127,7 +134,7 @@ test("AI, full-stack and infrastructure links lead to the right evidence", async
     assert.equal(new URL(page.url()).hash, target);
     assert.ok((await page.locator(target).boundingBox()).y >= (await page.locator("header").boundingBox()).height - 1);
   }
-  await page.getByText("Review the security checks").click();
+  await page.getByText("DevSecOps and security checks").click();
   assert.ok(await page.getByRole("link", { name: "CI pipeline" }).isVisible());
   const sample = page.locator(".infrastructure-demo");
   assert.match(await sample.innerText(), /sample-dev-vnet/);
