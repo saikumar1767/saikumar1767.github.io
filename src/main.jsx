@@ -9,7 +9,7 @@ import "./index.css";
 const theme = createTheme({
   typography: {
     fontFamily:
-      '"Instrument Sans", "DM Sans", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif',
+      '"DM Sans Variable", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif',
   },
   components: {
     MuiSnackbarContent: {

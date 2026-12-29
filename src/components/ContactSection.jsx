@@ -71,23 +71,19 @@ const ContactSection = () => {
   };
 
   return (
-    <section id="contact" className="contact-section section-shell" data-reveal>
-      <div className="main-container">
-        <div className="contact-panel glass-card">
+    <section id="contact" className="tint" tabIndex={-1} aria-labelledby="contact-title">
+      <div className="container section">
+        <div className="contact-panel">
           <div className="contact-panel__intro">
-            <span className="section-heading__eyebrow">Contact</span>
-            <h2 className="contact-panel__title">
-              Open to conversations with applied AI, AI product, and platform teams.
-            </h2>
+
+            <h2 id="contact-title">Contact</h2>
             <p className="contact-panel__body">
-              If you are hiring for an AI-facing software role, building internal
-              tooling around modern models, or need an engineer who can bridge product
-              and backend systems, I would be glad to connect.
+              I’m open to conversations about backend engineering, real-time data platforms and applied AI. Email or LinkedIn is the best way to reach me.
             </p>
 
             <div className="contact-links">
               <a
-                href="https://www.linkedin.com/in/saikumarkasarla"
+                href={profile.linkedin}
                 target="_blank"
                 rel="noreferrer"
                 className="contact-links__item"
@@ -96,7 +92,7 @@ const ContactSection = () => {
                 LinkedIn
               </a>
               <a
-                href="https://github.com/saikumar1767"
+                href={profile.github}
                 target="_blank"
                 rel="noreferrer"
                 className="contact-links__item"
@@ -156,13 +152,13 @@ const ContactSection = () => {
                 id="message"
                 name="message"
                 rows="6"
-                placeholder="Tell me about the team, role, or AI product."
+                placeholder="Tell me about the team, role or project."
                 className="field-input field-input--textarea"
                 required
               />
             </label>
 
-            <button type="submit" className="button button--primary button--full">
+            <button type="submit" className="button primary">
               Send message
               <FiSend />
             </button>
