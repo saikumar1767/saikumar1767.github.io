@@ -60,7 +60,7 @@ export default function ProjectsSection() {
             <SentimentDemo />
             <SourceLink name="Market sentiment source" url={profile.github + "/Market-Sentiment-Risk-Overlay-Agent"} />
           </article>
-          <article className="project" data-project="Event Search">
+          <article id="event-search" tabIndex={-1} className="project" data-project="Event Search">
             <div className="category">Flask · SwiftUI</div>
             <h3>Event Search</h3>
             <p>

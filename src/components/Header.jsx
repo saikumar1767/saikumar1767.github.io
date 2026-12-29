@@ -25,7 +25,11 @@ export default function Header() {
       frame = undefined;
       const bottom = window.scrollY + window.innerHeight >= root.scrollHeight - 2;
       const passed = targets.filter(el => el.getBoundingClientRect().top <= bar.offsetHeight + 28);
-      setActive(bottom ? "contact" : passed.at(-1)?.id || "top");
+      // On tall screens both end sections can share the same scroll position.
+      const linked = targets.find(el => "#" + el.id === window.location.hash);
+      const atEnd = linked && linked.getBoundingClientRect().top >= bar.offsetHeight - 1
+        ? linked.id : "contact";
+      setActive(bottom ? atEnd : passed.at(-1)?.id || "top");
     }
     function schedule() {
       frame ??= requestAnimationFrame(update);
@@ -50,6 +54,7 @@ export default function Header() {
     measure();
     window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", measure);
+    window.addEventListener("hashchange", schedule);
     document.addEventListener("pointerdown", closeOutside);
     document.addEventListener("focusin", closeOutside);
     document.addEventListener("keydown", onKey);
@@ -58,6 +63,7 @@ export default function Header() {
       cancelAnimationFrame(frame);
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", measure);
+      window.removeEventListener("hashchange", schedule);
       document.removeEventListener("pointerdown", closeOutside);
       document.removeEventListener("focusin", closeOutside);
       document.removeEventListener("keydown", onKey);
