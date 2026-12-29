@@ -88,17 +88,39 @@ test("Work samples explain the evidence and react to input without a backend", a
   assert.match(await page.locator(".readout").innerText(), /connection pool/);
   await page.getByRole("button", { name: "3. Decision" }).click();
   assert.match(await page.locator(".readout").innerText(), /approve/);
+  await page.locator(".archive > summary").click();
   assert.match(await page.locator(".flag").innerText(), /Watchlist/);
   await page.locator("#momentum").fill("0.50");
   assert.match(await page.locator(".flag").innerText(), /Normal/);
   await page.locator(".city select").selectOption("Los Angeles");
   assert.match(await page.locator(".results").innerText(), /Sunset Sessions/);
-  await page.locator(".archive > summary").click();
   await page.locator(".archive details summary").click();
-  assert.ok(await page.locator(".archive p").isVisible());
+  assert.ok(await page.locator(".archive details p").isVisible());
   assert.equal(await page.locator('#projects a[href="https://github.com/saikumar1767"]').count(), 0);
   assert.equal(await page.evaluate(() => window.dataLayer), undefined);
   assert.equal(await page.locator(".analytics-choice").count(), 0);
+});
+
+test("Full-stack, infrastructure and security links lead to the right evidence", async t => {
+  const page = await open(t, 390, 844);
+  for (const [label, target] of [
+    ["Full-stack development", "#turbohire"],
+    ["DevOps & infrastructure", "#infrastructure"],
+    ["DevSecOps", "#sentinelops"],
+  ]) {
+    await page.locator(".examples a").filter({ hasText: label }).click();
+    assert.equal(new URL(page.url()).hash, target);
+    assert.ok((await page.locator(target).boundingBox()).y >= (await page.locator("header").boundingBox()).height - 1);
+  }
+  await page.getByText("Review the security checks").click();
+  assert.ok(await page.getByRole("link", { name: "CI pipeline" }).isVisible());
+  const sample = page.locator(".infrastructure-demo");
+  assert.match(await sample.innerText(), /sample-dev-vnet/);
+  await sample.getByRole("button", { name: "prod" }).click();
+  assert.deepEqual(await sample.locator("dd").allTextContents(),
+    ["sample-prod-rg", "sample-prod-vnet", "sample-prod-vm-1"]);
+  await sample.getByRole("button", { name: "dev" }).click();
+  assert.match(await sample.innerText(), /sample-dev-vm-1/);
 });
 
 test("Contact validation, repeat submission, provider failure and retry use a mock endpoint", async t => {

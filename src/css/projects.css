@@ -5,8 +5,9 @@
   border: 1px solid var(--line);
   border-radius: 1rem;
 }
-.featured { align-items: center; gap: 2.1rem; margin-bottom: 1.4rem; }
+.featured { align-items: center; gap: 2.1rem; margin-top: 1.4rem; }
 .pair .project { display: flex; flex-direction: column; align-items: start; }
+.pair .project > .text-link { margin-top: 0; }
 .category, .sample-label {
   color: var(--blue); font-size: .8rem; font-weight: 700;
   text-transform: uppercase; letter-spacing: .095em; margin-bottom: .75rem;
@@ -79,3 +80,20 @@
   .log li { flex-direction: column; gap: 0; }
   .score, .results li { font-size: .94rem; }
 }
+
+.workspaces { display: flex; align-self: start; gap: .35rem; padding-bottom: .45rem; }
+.workspaces button {
+  border: 1px solid #8291a7; border-radius: .45rem; background: #fff;
+  padding: .42rem 1.25rem; min-height: 44px; font-weight: 630;
+}
+.workspaces button[aria-pressed="true"] { background: var(--blue); color: #fff; border-color: var(--blue); }
+.infrastructure-demo dl { margin: 0; display: grid; flex: 1; }
+.infrastructure-demo dl > div {
+  display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; gap: .25rem .75rem; padding-block: .56rem;
+}
+.infrastructure-demo dl > div + div { border-top: 1px solid var(--line); }
+.infrastructure-demo dt { font-size: .96rem; color: var(--body); }
+.infrastructure-demo dd { margin: 0; font: .9rem ui-monospace, monospace; color: var(--blue); }
+.sentiment-project { max-width: 38rem; margin-top: 1.2rem; }
+.sentiment-project .sample { background: #fff; border: 1px solid var(--line); }

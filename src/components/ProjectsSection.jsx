@@ -2,8 +2,12 @@ import React from "react";
 import { FiArrowUpRight, FiGithub } from "react-icons/fi";
 import { archive, profile } from "../data/portfolioData";
 import IncidentDemo, { sentinelRepo } from "./IncidentDemo";
+import InfrastructureDemo from "./InfrastructureDemo";
 import { SearchDemo, SentimentDemo } from "./ProductDemos";
 import "../css/projects.css";
+
+const azureSource = profile.github + "/Azure-DevOps/tree/main/Azure%20Workspaces%20GitHub%20Modules";
+const sentinelCode = sentinelRepo + "/blob/main/";
 
 function SourceLink({ name, url, project }) {
   return (
@@ -13,89 +17,134 @@ function SourceLink({ name, url, project }) {
   );
 }
 
+function ProductProject() {
+  return (
+    <article id="event-search" tabIndex={-1} className="project" data-project="Event Search">
+      <div className="category">Full-stack development</div>
+      <h3>Event Search</h3>
+      <p>
+        I built web and iOS clients around a single Flask API. That kept search
+        and pagination consistent while letting me design a native SwiftUI
+        experience for iPhone.
+      </p>
+      <SearchDemo />
+      <details className="expand">
+        <summary data-project="Event Search">How the search works</summary>
+        <p>
+          Each client sends a location and page number to the API on Google Cloud.
+          The service returns one page of JSON results and caches repeat searches.
+          This demo filters sample events in your browser.
+        </p>
+      </details>
+    </article>
+  );
+}
+
+function InfrastructureProject() {
+  return (
+    <article id="infrastructure" tabIndex={-1} className="project" data-project="Azure infrastructure">
+      <div className="category">DevOps · Infrastructure as code</div>
+      <h3>Azure infrastructure</h3>
+      <p>
+        I used Terraform to define Azure networks, Linux VMs and storage.
+        Dev and prod share the same modules. The workspace sets resource
+        names and tags.
+      </p>
+      <InfrastructureDemo />
+      <SourceLink name="Terraform configuration" url={azureSource} />
+    </article>
+  );
+}
+
+function IncidentProject() {
+  return (
+    <article id="sentinelops" tabIndex={-1} className="project featured" data-project="SentinelOps">
+      <div>
+        <div className="category">DevSecOps · Applied AI</div>
+        <h3>SentinelOps</h3>
+        <p>
+          I built an AI tool for investigating outages. It connects a proposed
+          diagnosis to logs, runbooks and previous incidents. Engineers can
+          review a proposed fix, and an audit trail records approval decisions.
+        </p>
+        <p>
+          I use GitHub Actions to test access controls and approval rules,
+          build a Docker image that runs as a non-root user and verify that
+          the service starts successfully.
+        </p>
+        <SourceLink name="SentinelOps source" url={sentinelRepo} />
+        <details className="expand">
+          <summary>Review the security checks</summary>
+          <p>
+            With authentication enabled, the{" "}
+            <a href={sentinelCode + "tests/test_runtime_surface.py"} target="_blank" rel="noreferrer">access tests</a>{" "}
+            verify that only administrators can read service metrics. The{" "}
+            <a href={sentinelCode + "tests/test_workflow_api.py"} target="_blank" rel="noreferrer">workflow tests</a>{" "}
+            check that both approvals and rejections are logged. Both run in the{" "}
+            <a href={sentinelCode + ".github/workflows/ci.yml"} target="_blank" rel="noreferrer">CI pipeline</a>.
+          </p>
+        </details>
+        <details className="expand">
+          <summary>Reproduce the evaluation</summary>
+          <p>
+            I test diagnosis and document retrieval separately with 18 diagnostic cases
+            and 10 retrieval cases. Follow the{" "}
+            <a href={sentinelRepo + "#development"} target="_blank" rel="noreferrer">development setup</a>,
+            then run these commands from the repository root. Compare the{" "}
+            <a href={sentinelCode + "data/eval_cases/database-timeout-001.json"}
+              target="_blank" rel="noreferrer">timeout case</a> with its{" "}
+            <a href={sentinelCode + "data/rag_eval_cases/database-timeout-search-003.json"}
+              target="_blank" rel="noreferrer">retrieval criteria</a>.
+          </p>
+          <pre><code>uv run pytest -q tests/test_eval_smoke.py tests/test_rag_eval.py{"\n"}uv run python scripts/run_eval_summary.py</code></pre>
+        </details>
+      </div>
+      <IncidentDemo />
+    </article>
+  );
+}
+
+function MoreProjects() {
+  return (
+    <details className="expand archive">
+      <summary>More projects</summary>
+      <div>
+        {archive.map(({ title, repo }) => (
+          <SourceLink key={repo} project={title} name={title} url={`${profile.github}/${repo}`} />
+        ))}
+        <details className="expand">
+          <summary data-project="Fake News Detection System">Fake News Detection · Classification study</summary>
+          <p>
+            I compared four classifiers on labeled news articles. Logistic regression
+            reached 90% accuracy on the project dataset. The model predicts a label,
+            so the underlying claims still need independent verification.
+          </p>
+        </details>
+        <article className="sentiment-project" data-project="Market Sentiment Risk Overlay">
+          <h3>Market Sentiment Risk Overlay</h3>
+          <p>
+            I compared VADER headline scores with simulated factor exposures.
+            Move momentum below +0.50 to see why a ticker leaves the watchlist.
+          </p>
+          <SentimentDemo />
+          <SourceLink name="Market sentiment source" url={profile.github + "/Market-Sentiment-Risk-Overlay-Agent"} />
+        </article>
+      </div>
+    </details>
+  );
+}
+
 export default function ProjectsSection() {
   return (
     <section id="projects" className="tint" aria-labelledby="projects-title" tabIndex={-1}>
       <div className="section container">
-        <h2 id="projects-title">Selected projects</h2>
-        <article className="project featured" data-project="SentinelOps">
-          <div>
-            <div className="category">Applied AI · Developer tools</div>
-            <h3>SentinelOps</h3>
-            <p>
-              I built a local incident diagnostics tool that connects application logs
-              to source code, runbooks and prior incidents. It shows the evidence
-              behind a proposed cause and pauses for approval before sensitive actions.
-            </p>
-            <p>
-              The evaluation suite includes 18 diagnostic cases and 10 retrieval cases.
-              I test retrieval separately so I can tell when the system found the wrong
-              evidence.
-            </p>
-            <SourceLink name="SentinelOps source" url={sentinelRepo} />
-            <details className="expand">
-              <summary>Reproduce the evaluation</summary>
-              <p>
-                Follow the <a href={sentinelRepo + "#development"} target="_blank" rel="noreferrer">development setup</a>,
-                then run these commands from the repository root. Compare the results with
-                the <a href={sentinelRepo + "/blob/main/data/eval_cases/database-timeout-001.json"}
-                  target="_blank" rel="noreferrer">timeout case</a> and its{" "}
-                <a href={sentinelRepo + "/blob/main/data/rag_eval_cases/database-timeout-search-003.json"}
-                  target="_blank" rel="noreferrer">retrieval criteria</a>.
-              </p>
-              <pre><code>uv run pytest -q tests/test_eval_smoke.py tests/test_rag_eval.py{"\n"}uv run python scripts/run_eval_summary.py</code></pre>
-            </details>
-          </div>
-          <IncidentDemo />
-        </article>
+        <h2 id="projects-title">Independent projects</h2>
         <div className="pair">
-          <article className="project" data-project="Market Sentiment Risk Overlay">
-            <div className="category">Python · Data analysis</div>
-            <h3>Market Sentiment Risk Overlay</h3>
-            <p>
-              I compare VADER headline scores with simulated factor exposures.
-              Try moving momentum below +0.50 to see why a ticker leaves the
-              watchlist. The flag highlights a mismatch for review.
-            </p>
-            <SentimentDemo />
-            <SourceLink name="Market sentiment source" url={profile.github + "/Market-Sentiment-Risk-Overlay-Agent"} />
-          </article>
-          <article id="event-search" tabIndex={-1} className="project" data-project="Event Search">
-            <div className="category">Flask · SwiftUI</div>
-            <h3>Event Search</h3>
-            <p>
-              I built one search API for web and iOS clients. Pagination limits the
-              results each device downloads, and caching avoids repeat requests when
-              someone revisits a search.
-            </p>
-            <SearchDemo />
-            <details className="expand">
-              <summary data-project="Event Search">How the search works</summary>
-              <p>
-                The client sends a location and page number to a Flask service on Google
-                Cloud. The service returns JSON that the web and iOS clients render in
-                their own layouts. This preview filters a small local dataset.
-              </p>
-            </details>
-          </article>
+          <ProductProject />
+          <InfrastructureProject />
         </div>
-        <details className="expand archive">
-          <summary>More projects</summary>
-          <div>
-            {archive.map(({ title, repo }) => (
-              <SourceLink key={repo} project={title} name={title} url={`${profile.github}/${repo}`} />
-            ))}
-            <details className="expand">
-              <summary data-project="Fake News Detection System">Fake News Detection · Classification study</summary>
-              <p>
-                I compared logistic regression, a support vector machine, Naive Bayes
-                and a perceptron on labeled news articles. Logistic regression reached
-                90% accuracy on the project dataset. A label reflects the classifier’s
-                prediction and still needs independent fact-checking.
-              </p>
-            </details>
-          </div>
-        </details>
+        <IncidentProject />
+        <MoreProjects />
       </div>
     </section>
   );

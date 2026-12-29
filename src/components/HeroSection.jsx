@@ -1,7 +1,13 @@
 import AnalyticsChoice from "./AnalyticsChoice";
 import React from "react";
-import { FiArrowDown, FiArrowDownRight, FiArrowUpRight, FiMapPin } from "react-icons/fi";
+import { FiCode, FiCloud, FiShield, FiArrowDown, FiArrowDownRight, FiArrowUpRight, FiMapPin } from "react-icons/fi";
 import { experience, outcomes, profile } from "../data/portfolioData";
+
+const examples = [
+  { title: "Full-stack development", detail: "Web and mobile at TurboHire", href: "#turbohire", Icon: FiCode },
+  { title: "DevOps & infrastructure", detail: "Azure environments with Terraform", href: "#infrastructure", Icon: FiCloud },
+  { title: "DevSecOps", detail: "Security checks in SentinelOps", href: "#sentinelops", Icon: FiShield },
+];
 
 export default function HeroSection() {
   return (
@@ -44,6 +50,15 @@ export default function HeroSection() {
             </a>
           ))}
         </aside>
+      </div>
+      <div className="container examples">
+        {examples.map(({ title, detail, href, Icon }) => (
+          <a key={href} href={href}>
+            <Icon aria-hidden="true" />
+            <span><strong>{title}</strong>{detail}</span>
+            <FiArrowDownRight aria-hidden="true" />
+          </a>
+        ))}
       </div>
     </section>
   );

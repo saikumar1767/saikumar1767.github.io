@@ -85,7 +85,7 @@ nav a[aria-current] { text-decoration: underline; text-underline-offset: .58rem;
   grid-template-columns: minmax(0, 1.45fr) minmax(355px, 1fr);
   align-items: center;
   gap: 5%;
-  padding-block: clamp(3.5rem, 6vw, 5.5rem);
+  padding-block: clamp(3rem, 4.9vw, 4.5rem);
 }
 .byline { font-size: .95rem; font-weight: 650; gap: .62rem 1rem; }
 .byline span { display: inline-flex; gap: .36rem; align-items: center; color: var(--sub); font-weight: 500; }
@@ -128,6 +128,31 @@ h1 em { font-style: normal; color: var(--blue); }
 .impact small { display: block; font-size: .83rem; color: #bdcde5; margin-top: .25rem; font-weight: 450; }
 .impact a svg { color: #9ac7ff; }
 .impact a:hover span { color: #a5ccff; }
+
+/* Direct paths from each discipline to a concrete example. */
+.examples {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid #c5d4e7; padding-block: 1.35rem;
+}
+.examples a {
+  display: flex; align-items: center; gap: .85rem; padding: .32rem 1.55rem;
+  color: var(--body); font-size: .92rem; line-height: 1.42;
+}
+.examples a:first-child { padding-left: 0; }
+.examples a:last-child { padding-right: 0; }
+.examples a + a { border-left: 1px solid #c5d4e7; }
+.examples svg { color: var(--blue); font-size: 1.42rem; }
+.examples svg:last-child { margin-left: auto; font-size: 1rem; }
+.examples strong { display: block; font-size: 1.04rem; margin-bottom: .16rem; }
+.examples a:hover strong { color: var(--blue); text-decoration: underline; text-underline-offset: .18em; }
+@media (max-width: 76rem) {
+  .examples a { padding-inline: .9rem; gap: .62rem; }
+}
+@media (max-width: 58rem) {
+  .examples { grid-template-columns: 1fr; padding-block: .5rem; }
+  .examples a { padding: 1rem 0; gap: 1rem; }
+  .examples a + a { border-left: 0; border-top: 1px solid var(--line); }
+}
 
 /* Work and education */
 .job { display: grid; grid-template-columns: 26% 1fr; }

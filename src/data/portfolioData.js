@@ -21,7 +21,7 @@ export const experience = [
     duration: "Aug 2024 – Present",
     location: "New York, NY",
     description:
-      "I build the tools risk managers use to see how portfolio exposures change throughout the day. I work with quantitative researchers to turn financial models into streaming data pipelines, low-latency APIs and interactive reports.",
+      "I build distributed systems that help risk managers track portfolio exposures throughout the day. I work with quantitative researchers to turn financial models into Java services, streaming data pipelines and low-latency APIs.",
     highlights: [
       "Tuned SQL queries and stored procedures across millions of rows, cutting processing time for key risk calculations by 50%.",
       "Automated alert routing so the right team could investigate each issue, reducing manual triage by 40%.",
