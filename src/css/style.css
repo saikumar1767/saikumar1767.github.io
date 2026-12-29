@@ -228,3 +228,6 @@ textarea.field-input { resize: vertical; min-height: 7.5rem; }
 @media (max-width: 58rem) {
   .contact-panel { grid-template-columns: minmax(0, 1fr); gap: 1.7rem; }
 }
+
+/* Keep direct contact and project links usable if the client bundle never loads. */
+html:not(.js) :is(.contact-form, .interactive, .city) { display: none; }
