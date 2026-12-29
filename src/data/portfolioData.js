@@ -8,9 +8,9 @@ export const profile = {
 };
 
 export const outcomes = [
-  { value: "4", label: "engineers mentored", role: "turbohire" },
-  { value: "65%", label: "lower average API latency", role: "opentext" },
   { value: "40%", label: "less manual alert triage", role: "exoduspoint" },
+  { value: "65%", label: "lower average API latency", role: "opentext" },
+  { value: "4", label: "engineers mentored", role: "turbohire" },
 ];
 
 export const experience = [

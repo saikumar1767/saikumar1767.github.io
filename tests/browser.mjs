@@ -71,6 +71,21 @@ for (const [width, height] of [[320, 720], [390, 844], [1024, 768], [1280, 720],
   });
 }
 
+test("Both engineering roles appear in the static page, browser tab and social previews", async t => {
+  const roles = "AI Software Engineer & Forward Deployed Engineer";
+  const title = "Sai Kumar Reddy Kasarla | " + roles;
+  for (const scripting of [false, true]) {
+    const page = await open(t, 390, 844, scripting);
+    assert.equal(await page.title(), title);
+    assert.equal(await page.locator("h1").textContent(), roles);
+    for (const selector of ['meta[property="og:title"]', 'meta[name="twitter:title"]']) {
+      assert.equal(await page.locator(selector).getAttribute("content"), title);
+    }
+    assert.doesNotMatch(await page.locator("head").innerHTML(), /equity risk/i);
+    assert.equal(await page.locator(".actions .primary").getAttribute("href"), "#sentinelops");
+  }
+});
+
 test("The build contains working navigation and direct contact without JavaScript", async t => {
   const page = await open(t, 390, 844, false);
   assert.match(await page.locator("main").innerText(), /ExodusPoint Capital Management/);
@@ -101,12 +116,12 @@ test("Work samples explain the evidence and react to input without a backend", a
   assert.equal(await page.locator(".analytics-choice").count(), 0);
 });
 
-test("Full-stack, infrastructure and security links lead to the right evidence", async t => {
+test("AI, full-stack and infrastructure links lead to the right evidence", async t => {
   const page = await open(t, 390, 844);
   for (const [label, target] of [
-    ["Full-stack development", "#turbohire"],
+    ["Full-stack leadership", "#turbohire"],
     ["DevOps & infrastructure", "#infrastructure"],
-    ["DevSecOps", "#sentinelops"],
+    ["Applied AI", "#sentinelops"],
   ]) {
     await page.locator(".examples a").filter({ hasText: label }).click();
     assert.equal(new URL(page.url()).hash, target);

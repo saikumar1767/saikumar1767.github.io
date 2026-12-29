@@ -42,9 +42,9 @@ export default function ContactSection() {
         <div>
           <h2 id="contact-title">Contact</h2>
           <p>
-            I’m interested in full-stack and platform engineering roles where I can
-            guide technical decisions, mentor engineers and keep building software.
-            Tell me what your team is working on.
+            I’m looking for Forward Deployed Engineer (FDE) and AI Software
+            Engineer roles. I want to work alongside customers, integrate AI
+            into the tools they already use and measure what improves after launch.
           </p>
           <div className="contact-links">
             <a href={`mailto:${profile.email}`} className="contact-links__item">

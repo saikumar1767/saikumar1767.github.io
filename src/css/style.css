@@ -97,7 +97,7 @@ h1 {
   font-weight: 710;
   letter-spacing: -.045em;
 }
-h1 em { font-style: normal; color: var(--blue); }
+h1 em { font-size: .755em; font-style: normal; color: var(--blue); }
 .summary { font-size: clamp(1.08rem, 1.4vw, 1.19rem); max-width: 53ch; line-height: 1.64; text-wrap: pretty; }
 .actions { margin-top: 1.9rem; }
 .impact {
@@ -218,7 +218,7 @@ footer a { color: var(--blue); flex-shrink: 0; }
   .intro { padding-block: 2.8rem; }
   .byline { gap: .25rem .5rem; font-size: .835rem; }
   .byline span::before { margin-right: .18rem; }
-  h1 { font-size: 8.75vw; margin-block: 1rem; }
+  h1 { font-size: 8.15vw; margin-block: 1rem; }
   .summary { font-size: 1.045rem; }
   .actions { gap: .5rem; margin-top: 1.4rem; }
   .button { padding: .77rem .91rem; font-size: .95rem; gap: .38rem; }

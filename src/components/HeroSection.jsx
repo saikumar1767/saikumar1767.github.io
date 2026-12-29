@@ -1,12 +1,12 @@
 import AnalyticsChoice from "./AnalyticsChoice";
 import React from "react";
-import { FiCode, FiCloud, FiShield, FiArrowDown, FiArrowDownRight, FiArrowUpRight, FiMapPin } from "react-icons/fi";
+import { FiCode, FiCloud, FiCpu, FiArrowDown, FiArrowDownRight, FiArrowUpRight, FiMapPin } from "react-icons/fi";
 import { experience, outcomes, profile } from "../data/portfolioData";
 
 const examples = [
-  { title: "Full-stack development", detail: "Web and mobile at TurboHire", href: "#turbohire", Icon: FiCode },
+  { title: "Applied AI", detail: "Retrieval and evaluation in SentinelOps", href: "#sentinelops", Icon: FiCpu },
+  { title: "Full-stack leadership", detail: "Web and mobile at TurboHire", href: "#turbohire", Icon: FiCode },
   { title: "DevOps & infrastructure", detail: "Azure environments with Terraform", href: "#infrastructure", Icon: FiCloud },
-  { title: "DevSecOps", detail: "Security checks in SentinelOps", href: "#sentinelops", Icon: FiShield },
 ];
 
 export default function HeroSection() {
@@ -15,22 +15,22 @@ export default function HeroSection() {
       <div className="container intro">
         <div>
           <div className="byline">
-            Full-stack software engineer
+            Full-stack engineering
             <span><FiMapPin aria-hidden="true" />{profile.location}</span>
           </div>
-          <h1 id="headline">I build products and{" "}<br /><em>cloud infrastructure.</em></h1>
+          <h1 id="headline">AI Software Engineer{" "}<br /><em>&amp; Forward Deployed Engineer</em></h1>
           <p className="summary">
-            My work helps recruiters send offers, analysts explore data and
-            engineers diagnose outages. I lead design reviews, mentor engineers
-            and write production code across React interfaces, backend APIs and
-            CI/CD pipelines.
+            I work directly with users to automate the steps that slow them down.
+            At ExodusPoint, I cut manual triage by 40% with automated alert routing.
+            I built SentinelOps so on-call engineers can check an AI diagnosis
+            against logs, runbooks and past incidents.
           </p>
           <div className="actions">
-            <a className="button primary" href={profile.resumeHref} target="_blank" rel="noreferrer">
-              View résumé <FiArrowUpRight aria-hidden="true" />
+            <a className="button primary" href="#sentinelops">
+              AI case study <FiArrowDown aria-hidden="true" />
             </a>
-            <a className="button secondary" href="#projects">
-              See selected work <FiArrowDown aria-hidden="true" />
+            <a className="button secondary" href={profile.resumeHref} target="_blank" rel="noreferrer">
+              View résumé <FiArrowUpRight aria-hidden="true" />
             </a>
           </div>
           <AnalyticsChoice />
