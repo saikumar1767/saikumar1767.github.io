@@ -13,7 +13,7 @@ export default function IncidentDemo() {
       <div className="console-title"><FiTerminal aria-hidden="true" />Synthetic checkout incident</div>
       <div className="step-list interactive" role="group" aria-label="Investigation steps">
         {steps.map((label, index) => (
-          <button key={label} type="button" aria-pressed={step === index} onClick={() => setStep(index)}>
+          <button data-project="SentinelOps" key={label} type="button" aria-pressed={step === index} onClick={() => setStep(index)}>
             {index + 1}. {label}
           </button>
         ))}

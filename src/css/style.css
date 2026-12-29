@@ -231,3 +231,4 @@ textarea.field-input { resize: vertical; min-height: 7.5rem; }
 
 /* Keep direct contact and project links usable if the client bundle never loads. */
 html:not(.js) :is(.contact-form, .interactive, .city) { display: none; }
+footer:has(.analytics-choice) { flex-wrap: wrap; }

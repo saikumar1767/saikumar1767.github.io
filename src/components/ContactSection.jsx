@@ -1,3 +1,4 @@
+import { analytics } from "../analytics.mjs";
 import React, { useRef, useState } from "react";
 import { FiFileText, FiGithub, FiLinkedin, FiMail, FiSend } from "react-icons/fi";
 import { profile } from "../data/portfolioData";
@@ -24,8 +25,10 @@ export default function ContactSection() {
       const { sendForm } = await import("emailjs-com");
       await sendForm("service_7b5a4tm", "template_qx6wzdc", form, "T_e__wGnTcvDBY_aN");
       form.reset();
+      analytics?.contactResult(true);
       setStatus("Thanks, your message was sent.");
     } catch {
+      analytics?.contactResult(false);
       setStatus("Your message didn’t go through. Please try again or use the email link.");
     } finally {
       pending.current = false;

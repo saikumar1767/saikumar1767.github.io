@@ -1,0 +1,30 @@
+.analytics-choice {
+  margin-top: 1rem;
+  max-width: 39rem;
+  font-size: 1rem;
+  line-height: 1.55;
+  color: #263852;
+}
+.analytics-choice summary { cursor: pointer; font-weight: 700; }
+.analytics-choice__body {
+  background: #fff;
+  border: 1px solid #bccade;
+  padding: 1.4rem 1rem;
+  border-radius: 1rem;
+}
+.analytics-choice--footer .analytics-choice__body { margin-top: 1rem; }
+.analytics-choice__body p { margin: 0; }
+.analytics-choice__body a { color: #104fac; text-decoration: underline; }
+.analytics-choice__actions { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1rem; }
+.analytics-choice__actions button {
+  background: #f6f9ff;
+  color: #18355c;
+  min-height: 44px;
+  font-weight: 700;
+  border: 1px solid #8b9db4;
+  border-radius: .65rem;
+  padding: .6rem 1.4rem;
+  cursor: pointer;
+}
+.analytics-choice__actions button:hover { background: #e3efff; }
+.analytics-choice :focus-visible { outline: 3px solid #155abb; outline-offset: 2px; }

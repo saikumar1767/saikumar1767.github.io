@@ -1,3 +1,4 @@
+import AnalyticsChoice from "./AnalyticsChoice";
 import React from "react";
 import { FiArrowDown, FiArrowDownRight, FiArrowUpRight, FiMapPin } from "react-icons/fi";
 import { experience, outcomes, profile } from "../data/portfolioData";
@@ -25,6 +26,7 @@ export default function HeroSection() {
               See selected work <FiArrowDown aria-hidden="true" />
             </a>
           </div>
+          <AnalyticsChoice />
         </div>
         <aside className="impact" aria-label="Selected outcomes">
           <div className="impact-label">Selected outcomes</div>

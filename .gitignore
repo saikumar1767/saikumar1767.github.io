@@ -123,3 +123,6 @@ dist
 .pnp.*
 
 # End of https://www.toptal.com/developers/gitignore/api/node
+# Local analytics configuration
+.env.local
+.env.*.local

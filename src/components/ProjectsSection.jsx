@@ -5,9 +5,9 @@ import IncidentDemo, { sentinelRepo } from "./IncidentDemo";
 import { SearchDemo, SentimentDemo } from "./ProductDemos";
 import "../css/projects.css";
 
-function SourceLink({ name, url }) {
+function SourceLink({ name, url, project }) {
   return (
-    <a className="text-link" href={url} target="_blank" rel="noreferrer">
+    <a className="text-link" data-project={project} href={url} target="_blank" rel="noreferrer">
       <FiGithub aria-hidden="true" />{name}<FiArrowUpRight aria-hidden="true" />
     </a>
   );
@@ -18,7 +18,7 @@ export default function ProjectsSection() {
     <section id="projects" className="tint" aria-labelledby="projects-title" tabIndex={-1}>
       <div className="section container">
         <h2 id="projects-title">Selected projects</h2>
-        <article className="project featured">
+        <article className="project featured" data-project="SentinelOps">
           <div>
             <div className="category">Applied AI · Developer tools</div>
             <h3>SentinelOps</h3>
@@ -49,7 +49,7 @@ export default function ProjectsSection() {
           <IncidentDemo />
         </article>
         <div className="pair">
-          <article className="project">
+          <article className="project" data-project="Market Sentiment Risk Overlay">
             <div className="category">Python · Data analysis</div>
             <h3>Market Sentiment Risk Overlay</h3>
             <p>
@@ -60,7 +60,7 @@ export default function ProjectsSection() {
             <SentimentDemo />
             <SourceLink name="Market sentiment source" url={profile.github + "/Market-Sentiment-Risk-Overlay-Agent"} />
           </article>
-          <article className="project">
+          <article className="project" data-project="Event Search">
             <div className="category">Flask · SwiftUI</div>
             <h3>Event Search</h3>
             <p>
@@ -70,7 +70,7 @@ export default function ProjectsSection() {
             </p>
             <SearchDemo />
             <details className="expand">
-              <summary>How the search works</summary>
+              <summary data-project="Event Search">How the search works</summary>
               <p>
                 The client sends a location and page number to a Flask service on Google
                 Cloud. The service returns JSON that the web and iOS clients render in
@@ -83,10 +83,10 @@ export default function ProjectsSection() {
           <summary>More projects</summary>
           <div>
             {archive.map(({ title, repo }) => (
-              <SourceLink key={repo} name={title} url={`${profile.github}/${repo}`} />
+              <SourceLink key={repo} project={title} name={title} url={`${profile.github}/${repo}`} />
             ))}
             <details className="expand">
-              <summary>Fake News Detection · Classification study</summary>
+              <summary data-project="Fake News Detection System">Fake News Detection · Classification study</summary>
               <p>
                 I compared logistic regression, a support vector machine, Naive Bayes
                 and a perceptron on labeled news articles. Logistic regression reached
