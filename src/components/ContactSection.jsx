@@ -1,172 +1,85 @@
-import React, { useRef } from "react";
+import React, { useRef, useState } from "react";
 import { FiFileText, FiGithub, FiLinkedin, FiMail, FiSend } from "react-icons/fi";
-import emailjs from "emailjs-com";
-import { useSnackbar } from "notistack";
 import { profile } from "../data/portfolioData";
 
-const ContactSection = () => {
-  const formRef = useRef(null);
-  const { enqueueSnackbar } = useSnackbar();
+export default function ContactSection() {
+  const pending = useRef(false);
+  const [sending, setSending] = useState(false);
+  const [status, setStatus] = useState("");
 
-  const sendEmail = (event) => {
+  async function sendEmail(event) {
     event.preventDefault();
-
-    const form = formRef.current;
-    const formData = new FormData(form);
-    const name = String(formData.get("name") || "").trim();
-    const email = String(formData.get("email") || "").trim();
-    const message = String(formData.get("message") || "").trim();
-
-    if (!name || !email || !message) {
-      enqueueSnackbar("Please fill out every field before sending.", {
-        variant: "error",
-      });
+    if (pending.current) return;
+    const form = event.currentTarget;
+    const data = new FormData(form);
+    if (!data.get("name").trim() || data.get("message").trim().length < 10) {
+      setStatus("Please enter your name and a message of at least 10 characters.");
       return;
     }
 
-    if (!email.match(/^([\w.%+-]+)@([\w-]+\.)+([\w]{2,})$/i)) {
-      enqueueSnackbar("Please enter a valid email address.", {
-        variant: "error",
-      });
-      return;
+    pending.current = true;
+    setSending(true);
+    setStatus("");
+    try {
+      const { sendForm } = await import("emailjs-com");
+      await sendForm("service_7b5a4tm", "template_qx6wzdc", form, "T_e__wGnTcvDBY_aN");
+      form.reset();
+      setStatus("Thanks, your message was sent.");
+    } catch {
+      setStatus("Your message didn’t go through. Please try again or use the email link.");
+    } finally {
+      pending.current = false;
+      setSending(false);
     }
-
-    if (message.length < 10 || message.length > 1000) {
-      enqueueSnackbar("Your message should be between 10 and 1000 characters.", {
-        variant: "error",
-      });
-      return;
-    }
-
-    emailjs
-      .sendForm(
-        "service_7b5a4tm",
-        "template_qx6wzdc",
-        form,
-        "T_e__wGnTcvDBY_aN"
-      )
-      .then(() => {
-        enqueueSnackbar("Message sent successfully.", { variant: "success" });
-        form.reset();
-      })
-      .catch((error) => {
-        console.error("EmailJS send failed:", error);
-
-        const errorText = String(error?.text || "");
-        const details = [error?.status, errorText].filter(Boolean).join(" - ");
-
-        let message = details
-          ? `Message failed to send. ${details}`
-          : "Message failed to send. Please try again later.";
-
-        if (errorText.includes("Invalid grant")) {
-          message =
-            "Email service needs reconnecting in EmailJS. Your Gmail authorization appears to have expired.";
-        }
-
-        enqueueSnackbar(message, {
-          variant: "error",
-        });
-      });
-  };
+  }
 
   return (
     <section id="contact" className="tint" tabIndex={-1} aria-labelledby="contact-title">
-      <div className="container section">
-        <div className="contact-panel">
-          <div className="contact-panel__intro">
-
-            <h2 id="contact-title">Contact</h2>
-            <p className="contact-panel__body">
-              I’m open to conversations about backend engineering, real-time data platforms and applied AI. Email or LinkedIn is the best way to reach me.
-            </p>
-
-            <div className="contact-links">
-              <a
-                href={profile.linkedin}
-                target="_blank"
-                rel="noreferrer"
-                className="contact-links__item"
-              >
-                <FiLinkedin />
-                LinkedIn
-              </a>
-              <a
-                href={profile.github}
-                target="_blank"
-                rel="noreferrer"
-                className="contact-links__item"
-              >
-                <FiGithub />
-                GitHub
-              </a>
-              <a href={`mailto:${profile.email}`} className="contact-links__item">
-                <FiMail />
-                {profile.email}
-              </a>
-              <a
-                href={profile.resumeHref}
-                target="_blank"
-                rel="noreferrer"
-                className="contact-links__item"
-              >
-                <FiFileText />
-                Resume
-              </a>
-            </div>
+      <div className="contact-panel container section">
+        <div>
+          <h2 id="contact-title">Contact</h2>
+          <p>
+            I’m open to conversations about backend engineering, real-time data
+            platforms and applied AI. Email or LinkedIn is the best way to reach me.
+          </p>
+          <div className="contact-links">
+            <a href={`mailto:${profile.email}`} className="contact-links__item">
+              <FiMail aria-hidden="true" />{profile.email}
+            </a>
+            <a href={profile.linkedin} target="_blank" rel="noreferrer" className="contact-links__item">
+              <FiLinkedin aria-hidden="true" />LinkedIn
+            </a>
+            <a href={profile.github} target="_blank" rel="noreferrer" className="contact-links__item">
+              <FiGithub aria-hidden="true" />GitHub
+            </a>
+            <a href={profile.resumeHref} target="_blank" rel="noreferrer" className="contact-links__item">
+              <FiFileText aria-hidden="true" />Résumé
+            </a>
           </div>
-
-          <form
-            id="contact-form"
-            ref={formRef}
-            onSubmit={sendEmail}
-            className="contact-form"
-          >
-            <label className="field-group" htmlFor="name">
-              <span>Name</span>
-              <input
-                id="name"
-                name="name"
-                type="text"
-                placeholder="Your name"
-                className="field-input"
-                required
-              />
-            </label>
-
-            <label className="field-group" htmlFor="email">
-              <span>Email</span>
-              <input
-                id="email"
-                name="email"
-                type="email"
-                placeholder="name@example.com"
-                className="field-input"
-                required
-              />
-            </label>
-
-            <label className="field-group" htmlFor="message">
-              <span>Message</span>
-              <textarea
-                id="message"
-                name="message"
-                rows="6"
-                placeholder="Tell me about the team, role or project."
-                className="field-input field-input--textarea"
-                required
-              />
-            </label>
-
-            <button type="submit" className="button primary">
-              Send message
-              <FiSend />
-            </button>
-          </form>
         </div>
+        <form id="contact-form" className="contact-form" onSubmit={sendEmail} method="post">
+          <label className="field-group">
+            Name
+            <input name="name" autoComplete="name" className="field-input" required
+              readOnly={sending} maxLength={120} />
+          </label>
+          <label className="field-group">
+            Email
+            <input name="email" autoComplete="email" type="email" className="field-input"
+              placeholder="name@example.com" required readOnly={sending} maxLength={254} />
+          </label>
+          <label className="field-group">
+            Message
+            <textarea name="message" rows="4" className="field-input" required
+              placeholder="Tell me about the team, role or project."
+              minLength={10} maxLength={1000} readOnly={sending} />
+          </label>
+          <button type="submit" className="button primary" disabled={sending}>
+            {sending ? "Sending…" : "Send message"} <FiSend aria-hidden="true" />
+          </button>
+          <div role="status">{status}</div>
+        </form>
       </div>
     </section>
   );
-};
-
-export default ContactSection;
+}

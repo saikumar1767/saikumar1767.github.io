@@ -110,7 +110,7 @@ h1 em { font-style: normal; color: var(--blue); }
   background: linear-gradient(125deg,#122748 10%, #0a1830 85%);
   box-shadow: 0 24px 52px -22px #0f357961;
 }
-.waves { position: absolute; top: 0; right: 0; width: 55%; stroke: #669dff; opacity: .38; z-index: -1; }
+.waves { position: absolute; top: 0; right: 0; width: 49%; stroke: #669dff; opacity: .52; mask-image: linear-gradient(to bottom, black 22%, transparent 68px), linear-gradient(to right, transparent, black 45%); mask-composite: intersect; z-index: -1; }
 .impact-label { color: #c1d6ff; font-size: .78rem; letter-spacing: .13em; text-transform: uppercase; font-weight: 700; margin: .1rem 0 1.15rem; }
 .impact a {
   display: grid;
