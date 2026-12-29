@@ -42,9 +42,9 @@ export default function ContactSection() {
         <div>
           <h2 id="contact-title">Contact</h2>
           <p>
-            I’m looking for Forward Deployed Engineer (FDE) and AI Software
-            Engineer roles. I want to work alongside customers, integrate AI
-            into the tools they already use and measure what improves after launch.
+            I’m interested in AI software engineering and forward-deployed
+            roles where I can work directly with customers, build the first
+            prototype and stay involved through launch.
           </p>
           <div className="contact-links">
             <a href={`mailto:${profile.email}`} className="contact-links__item">

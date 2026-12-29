@@ -28,6 +28,7 @@
 .archive p { max-width: 75ch; }
 
 /* Incident walkthrough */
+.featured .console { margin-top: 2.15rem; }
 .console { background: #101f37; color: #fff; border-radius: .85rem; padding: 1.5rem; }
 .console-title { display: flex; gap: .65rem; align-items: center; color: #b8d4ff; font-weight: 620; }
 .step-list { display: flex; margin: .9rem 0 1.35rem; gap: 1rem; border-bottom: 1px solid #445571; }
@@ -64,6 +65,7 @@
 @media (max-width: 58rem) {
   .pair, .featured { grid-template-columns: minmax(0, 1fr); }
   .featured { gap: 1rem; }
+  .featured .console { margin-top: 0; }
   .readout { min-height: 0; }
 }
 @media (max-width: 33rem) {

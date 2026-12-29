@@ -10,7 +10,7 @@ export default function IncidentDemo() {
   const [step, setStep] = useState(0);
   return (
     <div className="console">
-      <div className="console-title"><FiTerminal aria-hidden="true" />Synthetic checkout incident</div>
+      <div className="console-title"><FiTerminal aria-hidden="true" />Sample incident · Checkout timeout</div>
       <div className="step-list interactive" role="group" aria-label="Investigation steps">
         {steps.map((label, index) => (
           <button data-project="SentinelOps" key={label} type="button" aria-pressed={step === index} onClick={() => setStep(index)}>

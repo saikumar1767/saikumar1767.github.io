@@ -3,8 +3,8 @@ import { FiArrowUpRight, FiMenu, FiX } from "react-icons/fi";
 import { profile } from "../data/portfolioData";
 
 const sections = [
-  ["top", "Home"],
-  ["sentinelops", "AI work"],
+  ["top", "About"],
+  ["work", "Case study"],
   ["experience", "Experience"],
   ["projects", "Projects"],
   ["education", "Education"],
@@ -88,8 +88,6 @@ export default function Header() {
     <header ref={header}>
       <div className="container navbar">
         <a className="brand" href="#top">
-          <img src="/sai-96.webp" srcSet="/sai-96.webp 1x, /sai-192.webp 2x"
-            width="44" height="44" alt="" />
           {profile.name}
         </a>
         <nav aria-label="Main">{links}</nav>

@@ -56,7 +56,7 @@ for (const [width, height] of [[320, 720], [390, 844], [1024, 768], [1280, 720],
       await page.keyboard.press("Escape");
       assert.ok(await menu.evaluate(el => document.activeElement === el && !el.parentElement.open));
     }
-    for (const id of ["sentinelops", "experience", "projects", "education", "contact", "top"]) {
+    for (const id of ["work", "experience", "projects", "education", "contact", "top"]) {
       if (await menu.isVisible()) await menu.click();
       await page.locator(`nav:visible a[href="#${id}"]`).click();
       await page.waitForSelector(`nav a[href="#${id}"][aria-current="location"]`, { state: "attached" });
@@ -71,18 +71,20 @@ for (const [width, height] of [[320, 720], [390, 844], [1024, 768], [1280, 720],
   });
 }
 
-test("Both engineering roles appear in the static page, browser tab and social previews", async t => {
-  const roles = "AI Software Engineer & Forward Deployed Engineer";
-  const title = "Sai Kumar Reddy Kasarla | " + roles;
+test("The introduction and shared title match the profile with and without JavaScript", async t => {
+  const title = "Sai Kumar Reddy Kasarla | Applied AI and Full-Stack Engineer";
   for (const scripting of [false, true]) {
     const page = await open(t, 390, 844, scripting);
     assert.equal(await page.title(), title);
-    assert.equal(await page.locator("h1").textContent(), roles);
+    assert.equal(await page.locator("h1").textContent(), "Hi, I’m Sai Kumar.");
+    assert.equal(await page.locator(".portrait img").evaluate(img => img.naturalWidth > 0), true);
+    assert.match(await page.locator("#top").textContent(), /AI tools/);
+    assert.match(await page.locator("#contact").textContent(), /forward-deployed/);
     for (const selector of ['meta[property="og:title"]', 'meta[name="twitter:title"]']) {
       assert.equal(await page.locator(selector).getAttribute("content"), title);
     }
     assert.doesNotMatch(await page.locator("head").innerHTML(), /equity risk/i);
-    assert.equal(await page.locator(".actions .primary").getAttribute("href"), "#sentinelops");
+    assert.equal(await page.locator(".actions .primary").getAttribute("href"), "#work");
   }
 });
 
@@ -100,8 +102,8 @@ test("The build contains working navigation and direct contact without JavaScrip
 test("Work samples explain the evidence and react to input without a backend", async t => {
   const page = await open(t, 390, 844);
   await page.locator(".actions .primary").click();
-  assert.equal(new URL(page.url()).hash, "#sentinelops");
-  assert.equal(await page.locator("main > section").nth(1).getAttribute("id"), "sentinelops");
+  assert.equal(new URL(page.url()).hash, "#work");
+  assert.equal(await page.locator("main > section").nth(1).getAttribute("id"), "work");
   await page.getByText("Inside the AI workflow").click();
   assert.match(await page.locator("#sentinelops").innerText(), /LangGraph/);
   await page.getByText("Reproduce the evaluation").click();
@@ -127,15 +129,15 @@ test("Work samples explain the evidence and react to input without a backend", a
 test("AI, full-stack and infrastructure links lead to the right evidence", async t => {
   const page = await open(t, 390, 844);
   for (const [label, target] of [
-    ["Full-stack leadership", "#turbohire"],
-    ["DevOps & infrastructure", "#infrastructure"],
-    ["Applied AI", "#sentinelops"],
+    ["TurboHire", "#turbohire"],
+    ["ExodusPoint", "#exoduspoint"],
+    ["View my work", "#work"],
   ]) {
-    await page.locator(".examples a").filter({ hasText: label }).click();
+    await page.locator("#top a").filter({ hasText: label }).click();
     assert.equal(new URL(page.url()).hash, target);
     assert.ok((await page.locator(target).boundingBox()).y >= (await page.locator("header").boundingBox()).height - 1);
   }
-  await page.getByText("DevSecOps and security checks").click();
+  await page.getByText("DevSecOps checks").click();
   assert.ok(await page.getByRole("link", { name: "CI pipeline" }).isVisible());
   const sample = page.locator(".infrastructure-demo");
   assert.match(await sample.innerText(), /sample-dev-vnet/);

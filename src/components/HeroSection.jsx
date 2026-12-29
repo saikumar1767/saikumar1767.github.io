@@ -1,64 +1,42 @@
-import AnalyticsChoice from "./AnalyticsChoice";
 import React from "react";
-import { FiCode, FiCloud, FiCpu, FiArrowDown, FiArrowDownRight, FiArrowUpRight, FiMapPin } from "react-icons/fi";
-import { experience, outcomes, profile } from "../data/portfolioData";
-
-const examples = [
-  { title: "Applied AI", detail: "Retrieval and evaluation in SentinelOps", href: "#sentinelops", Icon: FiCpu },
-  { title: "Full-stack leadership", detail: "Web and mobile at TurboHire", href: "#turbohire", Icon: FiCode },
-  { title: "DevOps & infrastructure", detail: "Azure environments with Terraform", href: "#infrastructure", Icon: FiCloud },
-];
+import { FiArrowDown, FiGithub, FiLinkedin, FiMapPin } from "react-icons/fi";
+import { profile } from "../data/portfolioData";
+import portrait from "../assets/jpeg/pic.jpeg";
+import AnalyticsChoice from "./AnalyticsChoice";
 
 export default function HeroSection() {
   return (
     <section className="hero" id="top" aria-labelledby="headline" tabIndex={-1}>
       <div className="container intro">
-        <div>
-          <div className="byline">
-            Full-stack engineering
-            <span><FiMapPin aria-hidden="true" />{profile.location}</span>
-          </div>
-          <h1 id="headline">AI Software Engineer{" "}<br /><em>&amp; Forward Deployed Engineer</em></h1>
-          <p className="summary">
-            I work directly with users to automate the steps that slow them down.
-            At ExodusPoint, I cut manual triage by 40% with automated alert routing.
-            I built SentinelOps so on-call engineers can check an AI diagnosis
-            against logs, runbooks and past incidents.
+        <div className="portrait">
+          <img src={portrait} width="800" height="800" alt={profile.name} fetchpriority="high" />
+        </div>
+        <div className="intro-copy">
+          <h1 id="headline">Hi, I’m <span>Sai Kumar.</span></h1>
+          <p className="lead">
+            I’m a full-stack engineer who builds distributed systems and AI tools for developers.
+          </p>
+          <p className="bio">
+            I joined <a href="#turbohire">TurboHire</a> as a founding developer,
+            built recruiting tools for web and mobile, and mentored four engineers.
+            Today, I work directly with researchers at{" "}
+            <a href="#exoduspoint">ExodusPoint</a> to turn their models into
+            real-time applications.
           </p>
           <div className="actions">
-            <a className="button primary" href="#sentinelops">
-              AI case study <FiArrowDown aria-hidden="true" />
+            <a className="button primary" href="#work">
+              View my work <FiArrowDown aria-hidden="true" />
             </a>
-            <a className="button secondary" href={profile.resumeHref} target="_blank" rel="noreferrer">
-              View résumé <FiArrowUpRight aria-hidden="true" />
+            <a className="profile-link" href={profile.github} target="_blank" rel="noreferrer">
+              <FiGithub aria-hidden="true" />GitHub
+            </a>
+            <a className="profile-link" href={profile.linkedin} target="_blank" rel="noreferrer">
+              <FiLinkedin aria-hidden="true" />LinkedIn
             </a>
           </div>
           <AnalyticsChoice />
         </div>
-        <aside className="impact" aria-label="Selected outcomes">
-          <div className="impact-label">Selected outcomes</div>
-          <svg className="waves" aria-hidden="true" viewBox="0 0 240 100" fill="none">
-            {Array.from({ length: 15 }, (_, i) => (
-              <path key={i} d={`M0 ${10 + i * 7} C75 ${25 + i * 7},95 ${-38 + i * 5},145 ${6 + i * 3} S225 ${52 + i * 2},260 ${-28 + i * 7}`} />
-            ))}
-          </svg>
-          {outcomes.map(({ value, label, role }) => (
-            <a key={label} href={`#${role}`}>
-              <strong>{value}</strong>
-              <span>{label}<small>{experience.find(item => item.id === role).company}</small></span>
-              <FiArrowDownRight aria-hidden="true" />
-            </a>
-          ))}
-        </aside>
-      </div>
-      <div className="container examples">
-        {examples.map(({ title, detail, href, Icon }) => (
-          <a key={href} href={href}>
-            <Icon aria-hidden="true" />
-            <span><strong>{title}</strong>{detail}</span>
-            <FiArrowDownRight aria-hidden="true" />
-          </a>
-        ))}
+        <span className="location"><FiMapPin aria-hidden="true" />{profile.location}</span>
       </div>
     </section>
   );

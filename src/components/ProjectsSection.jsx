@@ -58,43 +58,40 @@ function InfrastructureProject() {
 
 export function AICaseStudy() {
   return (
-    <section id="sentinelops" tabIndex={-1} aria-labelledby="sentinelops-title"
-      className="container section featured" data-project="SentinelOps">
-      <div>
-        <div className="category">AI case study · Independent project</div>
+    <section id="work" tabIndex={-1} aria-labelledby="sentinelops-title"
+      className="container section featured">
+      <div id="sentinelops" tabIndex={-1} data-project="SentinelOps">
+        <div className="category">Independent AI project</div>
         <h2 id="sentinelops-title">SentinelOps</h2>
         <p>
-          A checkout request times out. Is the database down, or has the
-          service run out of connections? I built SentinelOps to help on-call
-          engineers answer that question before restarting a service.
+          At <a href="#exoduspoint">ExodusPoint</a>, I automated alert routing,
+          cutting manual triage by <strong>40%</strong>. Outside work, I built
+          SentinelOps to help on-call engineers investigate what went
+          wrong once an alert lands.
         </p>
         <p>
-          The assistant uses retrieval-augmented generation (RAG) to match
-          logs with runbooks and past incidents. Engineers can inspect the
-          evidence and approve or reject a proposed fix.
-        </p>
-        <p>
-          I use <strong>10 test cases</strong> to check which documents the
-          system retrieves and <strong>18 incidents</strong> to test the
-          diagnoses. That helps me distinguish a missing runbook from a
-          model misreading the right one.
+          Before trying a fix suggested by AI, I’d want to know why it
+          might work. I designed SentinelOps to show which logs, runbooks
+          and past incidents support a diagnosis. The engineer decides
+          whether to act.
         </p>
         <SourceLink name="SentinelOps source" url={sentinelRepo} />
         <details className="expand">
           <summary>Inside the AI workflow</summary>
           <p>
-            I built a Python API with FastAPI and used LangGraph to coordinate
-            the investigation. Chroma retrieves relevant documents. Ollama
-            runs the model locally. The workflow can pause for human approval
-            before sensitive actions and records the decision.
+            I built the investigation workflow in Python with FastAPI and
+            LangGraph. For retrieval-augmented generation (RAG), Chroma finds
+            relevant documents and Ollama runs the model locally. Sensitive
+            actions can require human approval, and the service records the
+            decision.
           </p>
         </details>
         <details className="expand">
-          <summary>DevSecOps and security checks</summary>
+          <summary>DevSecOps checks</summary>
           <p>
-            My GitHub Actions pipeline tests
-            access controls, builds a Docker image that runs as a non-root
-            user and verifies that the service starts.
+            My GitHub Actions pipeline tests access controls, builds a Docker
+            image that runs as a non-root user and verifies that the service
+            starts.
           </p>
           <p>
             With authentication enabled, the{" "}
@@ -107,6 +104,12 @@ export function AICaseStudy() {
         </details>
         <details className="expand">
           <summary>Reproduce the evaluation</summary>
+          <p>
+            I test retrieval and diagnosis separately. Ten cases test which
+            documents the system finds, and 18 incidents test its conclusions.
+            That helps me tell whether the system missed a runbook or
+            misinterpreted it.
+          </p>
           <p>
             Follow the{" "}
             <a href={sentinelRepo + "#development"} target="_blank" rel="noreferrer">development setup</a>,
@@ -149,7 +152,7 @@ export default function ProjectsSection() {
   return (
     <section id="projects" className="tint" aria-labelledby="projects-title" tabIndex={-1}>
       <div className="section container">
-        <h2 id="projects-title">Full-stack and infrastructure projects</h2>
+        <h2 id="projects-title">Other projects</h2>
         <div className="pair">
           <ProductProject />
           <InfrastructureProject />

@@ -7,12 +7,6 @@ export const profile = {
   resumeHref: "/Sai-Kumar-Reddy-Kasarla-Resume.pdf",
 };
 
-export const outcomes = [
-  { value: "40%", label: "less manual alert triage", role: "exoduspoint" },
-  { value: "65%", label: "lower average API latency", role: "opentext" },
-  { value: "4", label: "engineers mentored", role: "turbohire" },
-];
-
 export const experience = [
   {
     id: "exoduspoint",
@@ -21,9 +15,8 @@ export const experience = [
     duration: "Aug 2024 – Present",
     location: "New York, NY",
     description:
-      "I work with risk managers and quantitative researchers to understand how they investigate changes in a portfolio. I build the distributed systems behind those investigations, from streaming data pipelines to low-latency Java APIs.",
+      "When a portfolio moves, risk managers need to know which positions and market factors drove the change. I work with them and quantitative researchers to build the streaming data pipelines and low-latency Java APIs behind that analysis.",
     highlights: [
-      "Routed alerts automatically to the teams responsible for investigating them, cutting manual triage by 40%.",
       "Built Python checks that catch data issues before reports go out, cutting reporting turnaround time by 35%.",
       "Halved the time it takes to run key calculations by tuning SQL queries and stored procedures that process millions of rows.",
     ],
@@ -44,10 +37,10 @@ export const experience = [
     duration: "Apr 2021 – Jun 2022",
     location: "Hyderabad, India",
     description:
-      "I led development of candidate profiles and offer letters. I mapped the hiring process with product managers, planned releases and mentored four engineers through design and code reviews.",
+      "I worked with product managers to map how recruiters review candidates and send offers. I led development of both features, from the first design review through release.",
     highlights: [
-      "Built the React and TypeScript web interface, React Native mobile features and shared APIs so recruiters could use the same candidate data on either device.",
-      "Coordinated web, mobile and backend releases and ran automated checks in Azure DevOps CI/CD pipelines.",
+      "Built the web interface in React and TypeScript and mobile features in React Native. I designed shared APIs so recruiters could see the same candidate information on both devices.",
+      "Mentored four engineers through design and code reviews, coordinated releases and ran automated checks in Azure DevOps CI/CD pipelines.",
     ],
   },
   {
@@ -57,7 +50,7 @@ export const experience = [
     duration: "Oct 2019 – Apr 2021",
     location: "Hyderabad, India",
     description:
-      "I built Java and Scala services for enterprise reporting. Tuning the Spark jobs and SQL queries behind the reporting APIs reduced average response time by 65%.",
+      "I built Java and Scala services for enterprise analytics. Tuning the Spark jobs and SQL queries behind our reporting APIs cut average response time by 65%.",
   },
 ];
 
